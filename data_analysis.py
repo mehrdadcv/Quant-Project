@@ -1,41 +1,20 @@
 import pandas as pd
-import numpy
-import json
+from pathlib import Path
 import os
-import shutil
 
-with open("usdt_symbols.json", 'r') as file:
-    symbols = json.load(file)
-source_file = "./history_data"
-filter_folder = "./filter_1"
-os.makedirs(filter_folder, exist_ok=True)
+folder = "./history_data"
+threshold = 5*(10**5)
 
-all_sum_vol = []
+for filename in os.listdir(folder):
+    if not filename.endswith(".csv"):
+        continue
 
-for name in symbols: 
-    excel_file = pd.read_excel("./history_data/" + name + ".xlsx")
-    sum_vol = excel_file["Volume"] * excel_file["Close"]
+    filepath = os.path.join(folder, filename)
 
-    all_sum_vol.extend(sum_vol)
+    df = pd.read_csv(filepath)
 
-total_average = sum(all_sum_vol) / len(all_sum_vol)
+    average_trade_value = df["tradeValue"].mean()
 
-for name in symbols:
-    file_path = source_file + "/" + name + ".xlsx"
-
-    df = pd.read_excel(file_path)
-
-    sum_vol = df["Close"] * df["Volume"]
-
-    file_mean = sum_vol.mean()
-
-    print(name, ":", file_mean)
-
-    # If this file's mean is below the overall mean
-    if file_mean < total_average:
-        shutil.move(
-            file_path,
-            filter_folder + "/" + name + ".xlsx"
-        )
-
-        print("  -> Moved to filter_1")
+    if average_trade_value < threshold:
+        print(f"Deleting {filename} | Average: {average_trade_value:,.2f}")
+        os.remove(filepath)

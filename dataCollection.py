@@ -34,7 +34,7 @@ url = 'https://api.binance.com/api/v3/klines'
 def getHistory(symbol):
     params = {"symbol": symbol,
             "interval": "1d",
-            "startTime": "1783947115000",
+            "startTime": "1778664976000",
             "endTime": "1786625515000", 
             "timeZone": "0",
             # "limit": "10" # جمع‌اوری حداکثر تعداد معاملات از تاریخ شروع
@@ -50,7 +50,7 @@ with open("usdt_symbols.json", 'r') as file:
 count = 0
 for data in symbol_data:
 
-    file_path = Path("./history_data") / f"{data}.xlsx"
+    file_path = Path("./history_data") / f"{data}.csv"
     if not file_path.exists():
 
         response = getHistory(data)
@@ -60,9 +60,10 @@ for data in symbol_data:
         df["endTime"] = pd.to_datetime(df["endTime"], unit="ms")
         
         df = df[selected_cols]
-        df.to_excel("./history_data/" + data + ".xlsx")
+        df.to_csv("./history_data/" + data + ".csv")
         count += 1
         print("files downloaded: ", count)
+
     else:
         print("skipping symbol:", data)
 
