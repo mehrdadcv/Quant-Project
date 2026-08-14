@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np
 from pathlib import Path
 import os
 
@@ -18,3 +19,9 @@ for filename in os.listdir(folder):
     if average_trade_value < threshold:
         print(f"Deleting {filename} | Average: {average_trade_value:,.2f}")
         os.remove(filepath)
+
+for file in os.listdir(folder):
+    filepath = os.path.join(folder, file)
+    df = pd.read_csv(filepath)
+    df["logReturn"] = np.log(df["Close"] / df["Close"].shift(1))
+    df.to_csv(filepath, index=False)
