@@ -11,5 +11,4 @@ for data in iterator:
         symbol_list.append(data["symbol"])
 with open("usdt_symbols.json", "w") as file:
     json.dump(symbol_list, file, indent=0)
-        
 
