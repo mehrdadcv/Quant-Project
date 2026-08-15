@@ -27,7 +27,7 @@ selected_cols = ["startTime", "Open",
                  "Close", "Volume", 
                  "endTime", "quote_assetVol", 
                  "NumTrades", "buy_base_assetVol", 
-                 "buy_quote_assetVol"]
+                 "buy_quote_assetVol", "tradeValue"]
 
 url = 'https://api.binance.com/api/v3/klines'
 
@@ -58,7 +58,12 @@ for data in symbol_data:
         df.rename(columns=rename_columns_map, inplace=True)
         df["startTime"] = pd.to_datetime(df["startTime"], unit="ms")
         df["endTime"] = pd.to_datetime(df["endTime"], unit="ms")
-        
+
+        df["Close"] = pd.to_numeric(df["Close"])
+        df["Volume"] = pd.to_numeric(df["Volume"])
+
+        df["tradeValue"] = df["Close"] * df["Volume"]
+
         df = df[selected_cols]
         df.to_csv("./history_data/" + data + ".csv")
         count += 1
@@ -66,6 +71,3 @@ for data in symbol_data:
 
     else:
         print("skipping symbol:", data)
-
-
-

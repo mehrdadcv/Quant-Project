@@ -7,8 +7,6 @@ folder = "./history_data"
 threshold = 5*(10**5)
 
 for filename in os.listdir(folder):
-    if not filename.endswith(".csv"):
-        continue
 
     filepath = os.path.join(folder, filename)
 
@@ -23,5 +21,6 @@ for filename in os.listdir(folder):
 for file in os.listdir(folder):
     filepath = os.path.join(folder, file)
     df = pd.read_csv(filepath)
+    
     df["logReturn"] = np.log(df["Close"] / df["Close"].shift(1))
     df.to_csv(filepath, index=False)
