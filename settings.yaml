@@ -1,0 +1,17 @@
+data:
+  quote_asset: "USDT"
+  info_url: "https://api.binance.com/api/v3/exchangeInfo"
+  coins_url: "https://api.binance.com/api/v3/klines"
+  raw_data_directory: "./new_history/"
+  symbols_file: "usdt_symbols.json"
+
+data_collection:
+  start_time: "1778664976000"
+  end_time: "1786625515000"
+  intervals: "1d"
+
+filters:
+  symbols_deletion_list: "delete_symbols.json"
+  min_trade_value: 500000
+  min_skewness: 0
+  
