@@ -11,7 +11,8 @@ with open("settings.yaml", 'r') as file:
 info_url = settings_data["data"]["info_url"]
 quote_asset = settings_data["data"]["quote_asset"]
 coins_url = settings_data["data"]["coins_url"]
-data_directory = settings_data["data"]["raw_data_directory"]
+data_directory = settings_data["data"]["data_directory"]
+symbols_to_delete = settings_data["filters"]["symbols_deletion_list"]
 
 try:
     os.mkdir(data_directory)
@@ -23,9 +24,12 @@ start_time = settings_data["data_collection"]["start_time"]
 end_time = settings_data["data_collection"]["end_time"]
 
 collector = DataCollection(data_directory, info_url, quote_asset, coins_url)
-collector.start_collection(intervals, start_time, end_time)
-# analyzer = DataAnalysis(data_directory, createLogReturn=True, calculateskew=True, calculatekurtosis=True)
-# analyzer.startAnalysis()
+
+collector.start_collection(intervals, start_time, end_time, symbols_to_delete)
+print("finished data collection")
+
+analyzer = DataAnalysis(data_directory, createLogReturn=True, calculateSkew=True, calculateKurtosis=True)
+analyzer.startAnalysis()
 
 # required_symbols = collector.get_symbols()
 # for symbol in required_symbols:

@@ -1,5 +1,7 @@
 import requests
 import pandas as pd
+import json
+from pathlib import Path
 
 rename_columns_map = {
     0: "startTime",
@@ -24,13 +26,26 @@ class DataCollection:
         self.quote = quote_asset
         self.url = coins_url
 
-    def start_collection(self, interval, start_time, end_time):
-        symbols_list = self.get_symbols(self.info, self.quote)
+    def start_collection(self, interval, start_time, end_time, delete_symbols_file):
+        raw_symbols = self.get_symbols(self.info, self.quote)
+        ok_symbols = []
 
-        for symbol in symbols_list:
-            response = self.gather_data(self.url, symbol, interval, start_time, end_time)
-            self.clean_save_data(self.dir, response, symbol)
-            print("saved symbol: ", symbol)
+        with open(delete_symbols_file, 'r') as file:
+            symbols_to_delete = json.load(file)
+
+        for symbols in raw_symbols:
+            if symbols not in symbols_to_delete:
+                ok_symbols.append(symbols)
+
+        for symbol in ok_symbols:
+
+            file_path = Path(self.dir) / f"{symbol}.csv"
+            if not file_path.exists():
+                response = self.gather_data(self.url, symbol, interval, start_time, end_time)
+                self.clean_save_data(self.dir, response, symbol)
+                print("saved symbol: ", symbol)
+            else:
+                print("file already exists: ", symbol)
             
     @staticmethod
     def get_symbols(info_url, quote_asset):

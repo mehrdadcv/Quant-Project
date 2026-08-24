@@ -7,13 +7,13 @@ class DataAnalysis:
     def __init__(self,
                 data_folder,
                 createLogReturn=False,
-                calculateskew=False,
-                calculatekurtosis=False
+                calculateSkew=False,
+                calculateKurtosis=False
                 ):
         self.dir = data_folder
         self.calcLogReturn = createLogReturn
-        self.calcskew = calculateskew
-        self.calckurtosis = calculatekurtosis
+        self.calcskew = calculateSkew
+        self.calckurtosis = calculateKurtosis
 
     def startAnalysis(self):
         stats_list = []
@@ -34,13 +34,14 @@ class DataAnalysis:
             stats_list.append(
                 { "file": file, "skewness": skew_value, "kurtosis": kurtosis_value }
             )
-        
-        stats_df = pd.DataFrame(
-            stats_list,
-            columns=["file", "skewness", "kurtosis"]
-            )
-        
-        stats_df.to_csv("skew_kurtosis_stats.csv", index=False)
+
+        if self.calcskew or self.calckurtosis:
+            stats_df = pd.DataFrame(
+                stats_list,
+                columns=["file", "skewness", "kurtosis"]
+                )
+            
+            stats_df.to_csv("skew_kurtosis_stats.csv", index=False)
 
 
     @staticmethod
