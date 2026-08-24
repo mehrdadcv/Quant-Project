@@ -11,8 +11,8 @@ data_collection:
 
 filters:
   symbols_deletion_list: "delete_symbols.json"
-  min_trade_value: 500000
-  min_skewness: 0
+  min_AvgTradeValue: 500000
+  min_skew: 0
   min_sharpe: 0
   min_correlation: 0.85
   min_60_momentum: 0

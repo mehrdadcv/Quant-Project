@@ -1,6 +1,7 @@
 from test_data_collection import DataCollection
 from test_data_processing import DataProcess
 from test_data_analysis import DataAnalysis
+from test_data_filtering import DataFiltering
 import os
 import yaml
 import pandas as pd
@@ -23,17 +24,17 @@ intervals = settings_data["data_collection"]["intervals"]
 start_time = settings_data["data_collection"]["start_time"]
 end_time = settings_data["data_collection"]["end_time"]
 
-collector = DataCollection(data_directory, info_url, quote_asset, coins_url)
+# collector = DataCollection(data_directory, info_url, quote_asset, coins_url)
 
-collector.start_collection(intervals, start_time, end_time, symbols_to_delete)
-print("finished data collection")
+# collector.start_collection(intervals, start_time, end_time, symbols_to_delete)
+# print("finished data collection")
 
-analyzer = DataAnalysis(data_directory, createLogReturn=True, calculateSkew=True, calculateKurtosis=True)
+analyzer = DataAnalysis(data_directory, createLogReturn=True)
 analyzer.startAnalysis()
+print("finished analysis")
 
-# required_symbols = collector.get_symbols()
-# for symbol in required_symbols:
-#     response = collector.gather_data(symbol, intervals, start_date, end_date)
-#     print(response)
-#     processor.clean_save_data(response, symbol)
-#     print("saved: ", symbol)
+filter = DataFiltering(data_directory)
+min_AvgTradeValue = settings_data["filters"]["min_AvgTradeValue"]
+min_skew = settings_data["filters"]["min_skew"]
+min_sharpe = settings_data["filters"]["min_sharpe"]
+filter.start_filter(min_sharpe=min_sharpe)

@@ -4,31 +4,31 @@ import os
 from scipy.stats import kurtosis, skew
 
 class DataAnalysis:
-    def __init__(self,
-                data_folder,
+    def __init__(self, data_folder):
+        self.dir = data_folder
+
+    def startAnalysis(
+                self,
                 createLogReturn=False,
                 calculateSkew=False,
                 calculateKurtosis=False
                 ):
-        self.dir = data_folder
-        self.calcLogReturn = createLogReturn
-        self.calcskew = calculateSkew
-        self.calckurtosis = calculateKurtosis
-
-    def startAnalysis(self):
         stats_list = []
 
         for file in os.listdir(self.dir):
             file_location = self.dir + file
             df = pd.read_csv(self.dir + file)
-            
-            if self.calcLogReturn:
-                DataAnalysis.CreatelogReturn(file_location, df)
 
-            if self.calcskew:
+            skew_value = None
+            kurtosis_value = None
+        
+            if createLogReturn:
+                DataAnalysis.create_log_return(file_location, df)
+
+            if calculateSkew:
                 skew_value = self.calculate_skew(df["logReturn"].dropna())
 
-            if self.calckurtosis:
+            if calculateKurtosis:
                 kurtosis_value = self.calculate_kurtosis(df["logReturn"].dropna())
 
             stats_list.append(
@@ -45,7 +45,7 @@ class DataAnalysis:
 
 
     @staticmethod
-    def CreatelogReturn(file_name, data_frame):
+    def create_log_return(file_name, data_frame):
         data_frame["logReturn"] = np.log(data_frame["Close"] / data_frame["Close"].shift(1))
         data_frame.to_csv(file_name, index = False)
         
