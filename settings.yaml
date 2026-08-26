@@ -15,5 +15,5 @@ filters:
   min_skew: 0
   min_sharpe: 0
   min_correlation: 0.85
-  min_60_momentum: 0
+  min_momentum: 0
   

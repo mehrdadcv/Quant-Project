@@ -3,6 +3,7 @@ import pandas as pd
 import json
 from pathlib import Path
 
+# data received from binance are 
 rename_columns_map = {
     0: "startTime",
     1: "Open",
@@ -27,12 +28,15 @@ class DataCollection:
         self.url = coins_url
 
     def start_collection(self, interval, start_time, end_time, delete_symbols_file):
+
+        # first get all the symbols from binance
         raw_symbols = self.get_symbols(self.info, self.quote)
         ok_symbols = []
 
         with open(delete_symbols_file, 'r') as file:
             symbols_to_delete = json.load(file)
 
+        # delete the symbols that are in symbols_to_delete
         for symbols in raw_symbols:
             if symbols not in symbols_to_delete:
                 ok_symbols.append(symbols)

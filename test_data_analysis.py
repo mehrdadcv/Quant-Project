@@ -7,7 +7,7 @@ class DataAnalysis:
     def __init__(self, data_folder):
         self.dir = data_folder
 
-    def startAnalysis(
+    def start_analysis(
                 self,
                 createLogReturn=False,
                 calculateSkew=False,
